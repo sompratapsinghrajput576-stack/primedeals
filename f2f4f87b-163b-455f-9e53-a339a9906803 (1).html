@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrimeDeals - Amazon Affiliate Store</title>
+    <meta name="description" content="Discover amazing products through our Amazon affiliate store. Best deals, fast shipping, and trusted reviews.">
+    <meta name="keywords" content="amazon affiliate, ecommerce, deals, products, shopping">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#FF9900",
+                        secondary: "#146EB4",
+                        accent: "#232F3E",
+                        light: "#F3F3F3",
+                        dark: "#131921"
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #FF9900;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="bg-light min-h-screen">
+    <!-- Header -->
+    <header class="bg-dark text-white sticky-header">
+        <div class="container mx-auto px-4">
+            <!-- Top Bar -->
+            <div class="flex items-center justify-between py-2 border-b border-gray-700">
+                <div class="flex items-center space-x-4">
+                    <a href="#" class="text-2xl font-bold text-primary">Prime<span class="text-white">Deals</span></a>
+                    <div class="hidden md:flex items-center space-x-2 text-sm">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Deliver to United States</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <a href="#" class="text-sm hover:text-primary transition-colors">
+                            <i class="fas fa-user mr-1"></i>
+                            Account
+                        </a>
+                    </div>
+                    <div class="relative">
+                        <a href="#" class="text-sm hover:text-primary transition-colors">
+                            <i class="fas fa-heart mr-1"></i>
+                            Wishlist
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Navigation -->
+            <nav class="py-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between">
+                    <!-- Categories -->
+                    <div class="flex items-center space-x-6 mb-4 md:mb-0">
+                        <button class="flex items-center space-x-2 bg-primary px-4 py-2 rounded hover:bg-orange-600 transition-colors">
+                            <i class="fas fa-bars"></i>
+                            <span>All Categories</span>
+                        </button>
+                        <div class="hidden md:flex space-x-6">
+                            <a href="#" class="hover:text-primary transition-colors">Today's Deals</a>
+                            <a href="#" class="hover:text-primary transition-colors">Best Sellers</a>
+                            <a href="#" class="hover:text-primary transition-colors">New Arrivals</a>
+                            <a href="#" class="hover:text-primary transition-colors">Electronics</a>
+                            <a href="#" class="hover:text-primary transition-colors">Home & Kitchen</a>
+                        </div>
+                    </div>
+
+                    <!-- Search Bar -->
+                    <div class="flex-1 max-w-2xl mx-4">
+                        <div class="relative">
+                            <input type="text" 
+                                   placeholder="Search for products..." 
+                                   class="w-full px-4 py-2 rounded-l text-dark focus:outline-none focus:ring-2 focus:ring-primary">
+                            <button class="absolute right-0 top-0 bg-primary px-6 py-2 rounded-r hover:bg-orange-600 transition-colors">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Cart -->
+                    <div class="relative mt-4 md:mt-0">
+                        <a href="#" class="flex items-center space-x-2 bg-accent px-4 py-2 rounded hover:bg-gray-800 transition-colors">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Cart</span>
+                            <span class="cart-badge">3</span>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-primary to-secondary text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="md:w-1/2 mb-8 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">Discover Amazing Products</h1>
+                    <p class="text-xl mb-6">Shop through our Amazon affiliate store for the best deals, fast shipping, and trusted reviews.</p>
+                    <div class="flex space-x-4">
+                        <a href="#products" class="bg-white text-dark px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                            Shop Now
+                        </a>
+                        <a href="#deals" class="bg-transparent border-2 border-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-dark transition-colors">
+                            Today's Deals
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <img src="https://picsum.photos/600/400?random=1" 
+                         alt="Shopping hero image" 
+                         class="rounded-lg shadow-2xl"
+                         loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-8 text-center">Shop by Category</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                <a href="#" class="bg-white p-4 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
+                    <div class="w-16 h-16 mx-auto mb-2 bg-blue-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-laptop text-blue-600 text-2xl"></i>
+                    </div>
+                    <span class="font-medium">Electronics</span>
+                </a>
+                <a href="#" class="bg-white p-4 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
+                    <div class="w-16 h-16 mx-auto mb-2 bg-green-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-home text-green-600 text-2xl"></i>
+                    </div>
+                    <span class="font-medium">Home</span>
+                </a>
+                <a href="#" class="bg-white p-4 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
+                    <div class="w-16 h-16 mx-auto mb-2 bg-yellow-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-tshirt text-yellow-600 text-2xl"></i>
+                    </div>
+                    <span class="font-medium">Fashion</span>
+                </a>
+                <a href="#" class="bg-white p-4 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
+                    <div class="w-16 h-16 mx-auto mb-2 bg-red-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-utensils text-red-600 text-2xl"></i>
+                    </div>
+                    <span class="font-medium">Kitchen</span>
+                </a>
+                <a href="#" class="bg-white p-4 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
+                    <div class="w-16 h-16 mx-auto mb-2 bg-purple-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-book text-purple-600 text-2xl"></i>
+                    </div>
+                    <span class="font-medium">Books</span>
+                </a>
+                <a href="#" class="bg-white p-4 rounded-lg shadow hover:shadow-lg transition-shadow text-center">
+                    <div class="w-16 h-16 mx-auto mb-2 bg-pink-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-dumbbell text-pink-600 text-2xl"></i>
+                    </div>
+                    <span class="font-medium">Fitness</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Today's Deals -->
+    <section id="deals" class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold">Today's Best Deals</h2>
+                <a href="#" class="text-primary font-semibold hover:underline">View All Deals →</a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Deal 1 -->
+                <div class="bg-white border rounded-lg overflow-hidden shadow hover:shadow-lg transition-shadow product-card">
+                    <div class="relative">
+                        <img src="https://picsum.photos/400/300?random=2" 
+                             alt="Wireless Headphones" 
+                             class="w-full h-48 object-cover"
+                             loading="lazy">
+                        <span class="absolute top-2 left-2 bg-red-500 text-white px-2 py-1 rounded text-sm font-semibold">
+                            -30%
+                        </span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-2">Premium Wireless Headphones</h3>
+                        <div class="flex items-center mb-2">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="text-gray-600 ml-2">(4.5)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-2xl font-bold text-dark">$89.99</span>
+                                <span class="text-gray-500 line-through ml-2">$129.99</span>
+                            </div>
+                            <button class="bg-primary text-white px-4 py-2 rounded hover:bg-orange-600 transition-colors add-to-cart">
+                                Add to Cart
+                            </button>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-2">Free shipping with Prime</p>
+                    </div>
+                </div>
+
+                <!-- Deal 2 -->
+                <div class="bg-white border rounded-lg overflow-hidden shadow hover:shadow-lg transition-shadow product-card">
+                    <div class="relative">
+                        <img src="https://picsum.photos/400/300?random=3" 
+                             alt="Smart Watch" 
+                             class="w-full h-48 object-cover"
+                             loading="lazy">
+                        <span class="absolute top-2 left-2 bg-red-500 text-white px-2 py-1 rounded text-sm font-semibold">
+                            -25%
+                        </span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-2">Fitness Smart Watch</h3>
+                        <div class="flex items-center mb-2">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="text-gray-600 ml-2">(4.0)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-2xl font-bold text-dark">$149.99</span>
+                                <span class="text-gray-500 line-through ml-2">$199.99</span>
+                            </div>
+                            <button class="bg-primary text-white px-4 py-2 rounded hover:bg-orange-600 transition-colors add-to-cart">
+                                Add to Cart
+                            </button>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-2">Limited time offer</p>
+                    </div>
+                </div>
+
+                <!-- Deal 3 -->
+                <div class="bg-white border rounded-lg overflow-hidden shadow hover:shadow-lg transition-shadow product-card">
+                    <div class="relative">
+                        <img src="https://picsum.photos/400/300?random=4" 
+                             alt="Coffee Maker" 
+                             class="w-full h-48 object-cover"
+                             loading="lazy">
+                        <span class="absolute top-2 left-2 bg-red-500 text-white px-2 py-1 rounded text-sm font-semibold">
+                            -40%
+                        </span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-2">Programmable Coffee Maker</h3>
+                        <div class="flex items-center mb-2">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-gray-600 ml-2">(5.0)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-2xl font-bold text-dark">$59.99</span>
+                                <span class="text-gray-500 line-through ml-2">$99.99</span>
+                            </div>
+                            <button class="bg-primary text-white px-4 py-2 rounded hover:bg-orange-600 transition-colors add-to-cart">
+                                Add to Cart
+                            </button>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-2">Amazon's Choice</p>
+                    </div>
+                </div>
+
+                <!-- Deal 4 -->
+                <div class="bg-white border rounded-lg overflow-hidden shadow hover:shadow-lg transition-shadow product-card">
+                    <div class="relative">
+                        <img src="https://picsum.photos/400/300?random=5" 
+                             alt="Backpack" 
+                             class="w-full h-48 object-cover"
+                             loading="lazy">
+                        <span class="absolute top-2 left-2 bg-red-500 text-white px-2 py-1 rounded text-sm font-semibold">
+                            -20%
+                        </span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-2">Waterproof Laptop Backpack</h3>
+                        <div class="flex items-center mb-2">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="text-gray-600 ml-2">(4.5)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-2xl font-bold text-dark">$39.99</span>
+                                <span class="text-gray-500 line-through ml-2">$49.99</span>
+                            </div>
+                            <button class="bg-primary text-white px-4 py-2 rounded hover:bg-orange-600 transition-colors add-to-cart">
+                                Add to Cart
+                            </button>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-2">Best Seller</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="products" class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-8 text-center">Featured Products</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                <!-- Products will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Shop With Us -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-8 text-center">Why Shop With Us</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto mb-4 bg-primary rounded-full flex items-center justify-center">
+                        <i class="fas fa-shipping-fast text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Fast Shipping</h3>
+                    <p class="text-gray-600">Free shipping on orders over $35. Most items delivered in 2-3 days.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto mb-4 bg-secondary rounded-full flex items-center justify-center">
+                        <i class="fas fa-shield-alt text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Secure Shopping</h3>
+                    <p class="text-gray-600">Your payment information is always protected with 256-bit encryption.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto mb-4 bg-accent rounded-full flex items-center justify-center">
+                        <i class="fas fa-headset text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">24/7 Support</h3>
+                    <p class="text-gray-600">Our customer support team is available around the clock to help you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-12 bg-gradient-to-r from-primary to-secondary text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">Get Exclusive Deals</h2>
+            <p class="text-xl mb-6 max-w-2xl mx-auto">Subscribe to our newsletter and be the first to know about special offers and new arrivals.</p>
+            <form class="max-w-md mx-auto flex">
+                <input type="email" 
+                       placeholder="Enter your email" 
+                       class="flex-1 px-4 py-3 rounded-l text-dark focus:outline-none focus:ring-2 focus:ring-white">
+                <button type="submit" class="bg-accent px-6 py-3 rounded-r font-semibold hover:bg-gray-800 transition-colors">
+                    Subscribe
+                </button>
+            </form>
+            <p class="text-sm mt-4 opacity-80">By subscribing, you agree to our Privacy Policy</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div>
+                    <h3 class="text-2xl font-bold text-primary mb-4">Prime<span class="text-white">Deals</span></h3>
+                    <p class="text-gray-400 mb-4">Your trusted Amazon affiliate store for quality products and amazing deals.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                            <i class="fab fa-pinterest"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Shop</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Categories</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Today's Deals</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Best Sellers</a></li>
+                    </ul>
+                </div>
+
+                <!-- Customer Service -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Customer Service</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">FAQ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Shipping Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Returns & Refunds</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-2"></i>
+                            support@primedeals.com
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-2"></i>
+                            +1 (555) 123-4567
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            123 Commerce St, Seattle, WA
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p>© 2024 PrimeDeals. All rights reserved.</p>
+                    <div class="mt-4 md:mt-0">
+                        <span class="text-sm">As an Amazon Associate we earn from qualifying purchases.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="absolute right-0 top-0 h-full w-full md:w-1/3 bg-white shadow-lg overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold">Your Cart</h3>
+                    <button id="closeCart" class="text-gray-500 hover:text-dark">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                </div>
+                <div id="cartItems" class="space-y-4">
+                    <!-- Cart items will be loaded here -->
+                </div>
+                <div class="mt-8 border-t pt-4">
+                    <div class="flex justify-between text-lg font-semibold mb-4">
+                        <span>Total:</span>
+                        <span id="cartTotal">$0.00</span>
+                    </div>
+                    <a href="#" class="block w-full bg-primary text-white text-center py-3 rounded-lg font-semibold hover:bg-orange-600 transition-colors mb-2">
+                        Proceed to Checkout
+                    </a>
+                    <a href="#" class="block w-full border border-primary text-primary text-center py-3 rounded-lg font-semibold hover:bg-primary hover:text-white transition-colors">
+                        Continue Shopping
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Define product data
+        const products = [
+            {
+                "id": 1,
+                "name": "Wireless Earbuds",
+                "price": 79.99,
+                "originalPrice": 99.99,
+                "rating": 4.3,
+                "image": "https://picsum.photos/300/300?random=6",
+                "category": "Electronics",
+                "description": "True wireless earbuds with noise cancellation"
+            },
+            {
+                "id": 2,
+                "name": "Smartphone Stand",
+                "price": 24.99,
+                "originalPrice": 34.99,
+                "rating": 4.7,
+                "image": "https://picsum.photos/300/300?random=7",
+                "category": "Accessories",
+                "description": "Adjustable aluminum smartphone stand"
+            },
+            {
+                "id": 3,
+                "name": "Yoga Mat",
+                "price": 29.99,
+                "originalPrice": 39.99,
+                "rating": 4.5,
+                "image": "https://picsum.photos/300/300?random=8",
+                "category": "Fitness",
+                "description": "Non-slip premium yoga mat"
+            },
+            {
+                "id": 4,
+                "name": "Desk Lamp",
+                "price": 49.99,
+                "originalPrice": 69.99,
+                "rating": 4.2,
+                "image": "https://picsum.photos/300/300?random=9",
+                "category": "Home",
+                "description": "LED desk lamp with adjustable brightness"
+            },
+            {
+                "id": 5,
+                "name": "Blender",
+                "price": 89.99,
+                "originalPrice": 119.99,
+                "rating": 4.8,
+                "image": "https://picsum.photos/300/300?random=10",
+                "category": "Kitchen",
+                "description": "High-speed professional blender"
+            }
+        ];
+
+        // Cart state
+        let cart = [];
+        let cartCount = 3; // Initial cart count
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderFeaturedProducts();
+            setupEventListeners();
+            updateCartBadge();
+        });
+
+        // Render featured products
+        function renderFeaturedProducts() {
+            const container = document.querySelector('#products .grid');
+            container.innerHTML = '';
+            
+            products.forEach(product => {
+                const productElement = createProductElement(product);
+                container.appendChild(productElement);
+            });
+        }
+
+        // Create product element
+        function createProductElement(product) {
+            const div = document.createElement('div');
+            div.className = 'bg-white border rounded-lg overflow-hidden shadow hover:shadow-lg transition-shadow product-card';
+            div.innerHTML = `
+                <img src="${product.image}" 
+                     alt="${product.name}" 
+                     class="w-full h-48 object-cover"
+                     loading="lazy">
+                <div class="p-4">
+                    <span class="text-sm text-gray-500">${product.category}</span>
+                    <h3 class="font-semibold text-lg mb-2">${product.name}</h3>
+                    <div class="flex items-center mb-2">
+                        <div class="flex text-yellow-400">
+                            ${getStarRating(product.rating)}
+                        </div>
+                        <span class="text-gray-600 ml-2">(${product.rating})</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-xl font-bold text-dark">$${product.price.toFixed(2)}</span>
+                            <span class="text-gray-500 line-through ml-2">$${product.originalPrice.toFixed(2)}</span>
+                        </div>
+                        <button class="bg-primary text-white px-4 py-2 rounded hover:bg-orange-600 transition-colors add-to-cart" data-id="${product.id}">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `;
+            return div;
+        }
+
+        // Get star rating HTML
+        function getStarRating(rating) {
+            let stars = '';
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<i class="fas fa-star"></i>';
+            }
+            
+            if (hasHalfStar) {
+                stars += '<i class="fas fa-star-half-alt"></i>';
+            }
+            
+            const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+            for (let i = 0; i < emptyStars; i++) {
+                stars += '<i class="far fa-star"></i>';
+            }
+            
+            return stars;
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Add to cart buttons
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('add-to-cart')) {
+                    const productId = parseInt(e.target.getAttribute('data-id'));
+                    addToCart(productId);
+                }
+            });
+
+            // Cart modal
+            const cartButton = document.querySelector('a[href="#"]:has(.fa-shopping-cart)');
+            const closeCartButton = document.getElementById('closeCart');
+            const cartModal = document.getElementById('cartModal');
+
+            cartButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                cartModal.classList.remove('hidden');
+                renderCartItems();
+            });
+
+            closeCartButton.addEventListener('click', function() {
+                cartModal.classList.add('hidden');
+            });
+
+            cartModal.addEventListener('click', function(e) {
+                if (e.target === cartModal) {
+                    cartModal.classList.add('hidden');
+                }
+            });
+
+            // Newsletter form
+            const newsletterForm = document.querySelector('form');
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('input[type="email"]').value;
+                if (email) {
+                    alert("Thank you for subscribing! You'll receive our next newsletter.");
+                    this.reset();
+                }
+            });
+
+            // Navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId !== '#') {
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            targetElement.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }
+                });
+            });
+        }
+
+        // Add to cart function
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+                cartCount++;
+                updateCartBadge();
+                
+                // Show success message
+                showNotification("Product added to cart!");
+            }
+        }
+
+        // Update cart badge
+        function updateCartBadge() {
+            const badge = document.querySelector('.cart-badge');
+            if (badge) {
+                badge.textContent = cartCount;
+            }
+        }
+
+        // Render cart items
+        function renderCartItems() {
+            const container = document.getElementById('cartItems');
+            const totalElement = document.getElementById('cartTotal');
+            
+            if (cart.length === 0) {
+                container.innerHTML = '<p class="text-center text-gray-500">Your cart is empty</p>';
+                totalElement.textContent = '$0.00';
+                return;
+            }
+            
+            let total = 0;
+            container.innerHTML = '';
+            
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const div = document.createElement('div');
+                div.className = 'flex items-center border-b pb-4';
+                div.innerHTML = `
+                    <img src="${item.image}" 
+                         alt="${item.name}" 
+                         class="w-20 h-20 object-cover rounded">
+                    <div class="ml-4 flex-1">
+                        <h4 class="font-semibold">${item.name}</h4>
+                        <p class="text-gray-600 text-sm">$${item.price.toFixed(2)} × ${item.quantity}</p>
+                        <div class="flex items-center mt-2">
+                            <button class="text-gray-500 hover:text-dark quantity-btn" data-index="${index}" data-action="decrease">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <span class="mx-2">${item.quantity}</span>
+                            <button class="text-gray-500 hover:text-dark quantity-btn" data-index="${index}" data-action="increase">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                            <button class="ml-4 text-red-500 hover:text-red-700 remove-btn" data-index="${index}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="font-semibold">$${itemTotal.toFixed(2)}</span>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+            
+            totalElement.textContent = `$${total.toFixed(2)}`;
+            
+            // Add event listeners for quantity buttons
+            document.querySelectorAll('.quantity-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    const action = this.getAttribute('data-action');
+                    updateQuantity(index, action);
+                });
+            });
+            
+            document.querySelectorAll('.remove-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    removeFromCart(index);
+                });
+            });
+        }
+
+        // Update quantity
+        function updateQuantity(index, action) {
+            if (action === 'increase') {
+                cart[index].quantity++;
+            } else if (action === 'decrease' && cart[index].quantity > 1) {
+                cart[index].quantity--;
+            }
+            renderCartItems();
+        }
+
+        // Remove from cart
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            cartCount--;
+            updateCartBadge();
+            renderCartItems();
+        }
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 transform transition-transform duration-300';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Search functionality
+        const searchInput = document.querySelector('input[type="text"]');
+        const searchButton = document.querySelector('button:has(.fa-search)');
+        
+        searchButton.addEventListener('click', function() {
+            const searchTerm = searchInput.value.trim();
+            if (searchTerm) {
+                // In a real implementation, this would filter products
+                alert(`Searching for: "${searchTerm}"`);
+                searchInput.value = '';
+            }
+        });
+        
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchButton.click();
+            }
+        });
+    </script>
+</body>
+</html>
